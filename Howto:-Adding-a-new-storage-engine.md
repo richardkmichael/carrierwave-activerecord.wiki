@@ -1,18 +1,34 @@
 ## High-level overview
 
-CarrierWave calls `CarrierWave::Uploader::Base#store!(CarrierWave::Sanitized)` and `CarrierWave::Uploader::Base#retrieve!(identifier)`.  Both methods should return an object which responds to methods from `CarrierWave::SanitizedFile`.
+CarrierWave uses an "uploader" to handle the storage and retrieval of
+files to the storage engine.  By default, the uploader is
+`CarrierWave::Uploader`, but you can extend or replace it as required.
+The uploader interacts with the ORM to handle any logic, such as
+validations or processing.
 
-`CarrierWave::SanitizedFile#identifer` is aliased to `CarrierWave::SanitizedFile#filename`.
+CarrierWave calls
+`CarrierWave::Uploader::Base#store!(<CarrierWave::SanitizedFile>)` and
+`CarrierWave::Uploader::Base#retrieve!(identifier)`.  Both methods
+should return an object which responds to methods from
+`CarrierWave::SanitizedFile`.
 
-The return value of ``CarrierWave::SanitizedFile#identifier` will be stored in the column upon which the uploader is mounted.
 
-`CarrierWave::Uploader::Base#retrieve!(identifier)` is called with the value of the uploader column, and therefore (due to the aliased method) usually the filename.
+The return value of ``CarrierWave::SanitizedFile#identifier` will be
+stored in the column upon which the uploader is mounted.  Note
+`CarrierWave::SanitizedFile#identifer` is aliased to
+`CarrierWave::SanitizedFile#filename`, thus by default the identifier is
+the filename.
+
+`CarrierWave::Uploader::Base#retrieve!(identifier)` is called with the
+value of the uploader column, e.g. the identifer which was written when
+the file was stored.
 
 FIXME: How are duplicate files handled by existing engines?
 
 ### Details
 
-You also get methods `image_identifier`, `write_image_identifier` on the object which has the uploader mounted.
+The uploader defines column-named methods as well, e.g. for a column
+named `image`, `image_identifier`, `write_image_identifier`.
 
 FIXME: What are these for?  `write_image_identifier` is called from a `before_save` hook.
 
@@ -27,9 +43,10 @@ end
 ```
 
 ## Configuration
+
 A storage engine is specified by either
 
-* the user-implemented `CarrierWave::Uploader::Base` subclass:
+* the user-implemented sub-class of `CarrierWave::Uploader::Base`:
 ```ruby
 class ImageUploader < CarrierWave::Uploader::Base
   storage :my_engine
@@ -38,7 +55,8 @@ end
 
 or
 
-* the CarrierWave configuration block, possibly provided in a Rails initializer (ex. `config/initializers/carrierwave.rb`)
+* the CarrierWave configuration block (perhaps provided in a Rails
+initializer, e.g. `config/initializers/carrierwave.rb`):
 ```ruby
 CarrierWave.configuration do |config|
   config.storage :my_engine
@@ -46,9 +64,11 @@ end
 ```
 
 ### Accessing configuration
+
 The `CarrierWave::Uploader::Configuration::ClassMethods#add_config` method defines new instance methods on the `CarrierWave::Uploader::Base` class.
 
 #### Example
+
 ```ruby
 class CarrierWave::Uploader::Base
   add_config :active_record_tablename
@@ -161,3 +181,8 @@ CarrierWave.configure do |config|
   # config.upload_max_size = X.megabytes
 end
 ```
+
+At runtime, the configuration settings are available on your uploader as
+methods, e.g. `@uploader.active_record_tablename`.
+
+
