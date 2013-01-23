@@ -185,4 +185,7 @@ end
 At runtime, the configuration settings are available on your uploader as
 methods, e.g. `@uploader.active_record_tablename`.
 
+## Uploader and Storage Engine interaction
 
+The uploader proxies certain method calls through to the storage engine
+using `file.respond_to? :method_name`.  For example, `#url()`.
