@@ -1,5 +1,5 @@
-## A table per module uploader
-A fork has implemented one storage table per model/uploader.  This is a good idea for several reasons:
+## A table per model/uploader
+A fork has implemented one storage table per model/uploader.  This is a good idea for at least several reasons:
   1. CanCan permissions (their use-case)
   2. Database flexibility:
     * performance: `TABLESPACE` for big files on fast (SSD) storage
