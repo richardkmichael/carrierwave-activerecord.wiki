@@ -117,7 +117,7 @@ module CarrierWave
       end
 
       # Load and return a file instance from your engine.
-      def retrieve(identifier)
+      def retrieve!(identifier)
         # File.find(file)
       end
 
