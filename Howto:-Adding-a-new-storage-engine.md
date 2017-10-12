@@ -13,7 +13,7 @@ should return an object which responds to methods from
 `CarrierWave::SanitizedFile`.
 
 
-The return value of ``CarrierWave::SanitizedFile#identifier` will be
+The return value of `CarrierWave::SanitizedFile#identifier` will be
 stored in the column upon which the uploader is mounted.  Note
 `CarrierWave::SanitizedFile#identifer` is aliased to
 `CarrierWave::SanitizedFile#filename`, thus by default the identifier is
